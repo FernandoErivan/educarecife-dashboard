@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EducaRecife — Dashboard de Escolas Públicas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">📚</span>
+      <div>
+        <h1 class="logo-title">EducaRecife</h1>
+        <p class="logo-sub">Censo Escolar 2025 · Escolas Públicas</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+      <button class="nav-btn" data-section="escolas">Escolas</button>
+      <button class="nav-btn" data-section="noticias">Notícias</button>
+      <button class="nav-btn" data-section="cadastro">Cadastro</button>
+    </nav>
+    <div class="weather-badge" id="weatherBadge">
+      <span id="weatherIcon">🌡️</span>
+      <span id="weatherTemp">–°C</span>
+      <span id="weatherDesc">Recife, PE</span>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+ <section id="section-dashboard" class="section active">
+
+    
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-accent">
+        <p class="kpi-label">Escolas Públicas</p>
+        <p class="kpi-value" id="kpiEscolas">502</p>
+        <p class="kpi-sub">no município do Recife</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Matrículas Básica</p>
+        <p class="kpi-value" id="kpiMatriculas">183.537</p>
+        <p class="kpi-sub">alunos matriculados</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Escolas Municipais</p>
+        <p class="kpi-value">336</p>
+        <p class="kpi-sub">rede municipal (67%)</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Escolas Estaduais</p>
+        <p class="kpi-value">156</p>
+        <p class="kpi-sub">rede estadual (31%)</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Maior Bairro</p>
+        <p class="kpi-value">COHAB</p>
+        <p class="kpi-sub">13.576 alunos</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Maior Escola</p>
+        <p class="kpi-value kpi-value-sm">ETE Prof. A.C.G.</p>
+        <p class="kpi-sub">4.288 matrículas</p>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card chart-wide">
+        <h3 class="chart-title">Matrículas por Etapa de Ensino</h3>
+        <p class="chart-sub">Total de alunos distribuídos por nível — Censo 2025</p>
+        <div class="chart-wrap">
+          <canvas id="chartEtapas"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-title">Rede por Dependência</h3>
+        <p class="chart-sub">Municipal vs Estadual (escolas)</p>
+        <div class="chart-wrap chart-wrap-sm">
+          <canvas id="chartDep"></canvas>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="charts-row">
+      <div class="chart-card">
+        <h3 class="chart-title">Top 10 Bairros</h3>
+        <p class="chart-sub">Por total de alunos matriculados</p>
+        <div class="chart-wrap chart-wrap-tall">
+          <canvas id="chartBairros"></canvas>
+        </div>
+      </div>
+      <div class="chart-card chart-wide">
+        <h3 class="chart-title">Top 10 Maiores Escolas</h3>
+        <p class="chart-sub">Total de matrículas na educação básica</p>
+        <div class="chart-wrap chart-wrap-tall">
+          <canvas id="chartTopEscolas"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card chart-full">
+        <h3 class="chart-title">Distribuição por Etapa — Municipal vs Estadual</h3>
+        <p class="chart-sub">Comparativo de alunos por nível de ensino entre as redes</p>
+        <div class="chart-wrap">
+          <canvas id="chartComparativo"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="section-escolas" class="section">
+    <div class="section-header">
+      <h2 class="section-title">Escolas Públicas de Recife</h2>
+      <p class="section-desc">Consulte e filtre as escolas do Censo Escolar 2025</p>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="searchInput" class="filter-input" placeholder="🔍 Buscar escola ou bairro..." />
+      <select id="filterDep" class="filter-select">
+        <option value="">Todas as redes</option>
+        <option value="2">Estadual</option>
+        <option value="3">Municipal</option>
+      </select>
+      <select id="filterBairro" class="filter-select">
+        <option value="">Todos os bairros</option>
+      </select>
+      <span class="filter-count" id="filterCount">487 escolas</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="escola-table" id="escolaTable">
+        <thead>
+          <tr>
+            <th>Escola</th>
+            <th>Bairro</th>
+            <th>Rede</th>
+            <th>Básica</th>
+            <th>Infantil</th>
+            <th>Fundamental</th>
+            <th>Médio</th>
+            <th>EJA</th>
+          </tr>
+        </thead>
+        <tbody id="escolaBody"></tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <section id="section-noticias" class="section">
+    <div class="section-header">
+      <h2 class="section-title">Notícias sobre Educação</h2>
+      <p class="section-desc">Últimas notícias via API pública (GNews)</p>
+    </div>
+    <div class="news-loading" id="newsLoading">
+      <div class="spinner"></div>
+      <p>Carregando notícias…</p>
+    </div>
+    <div class="news-grid" id="newsGrid"></div>
+    <p class="news-source">Fonte: GNews API — dados em tempo real</p>
+  </section>
+
+  <section id="section-cadastro" class="section">
+    <div class="section-header">
+      <h2 class="section-title">Gerenciar Anotações de Escolas</h2>
+      <p class="section-desc">CRUD via Back4App — salve observações sobre escolas</p>
+    </div>
+
+    <div class="crud-layout">
+      <div class="crud-form-card">
+        <h3 class="form-title" id="formTitle">Nova Anotação</h3>
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label>Nome da Escola</label>
+          <input type="text" id="fieldEscola" class="form-input" placeholder="Ex: ESCOLA MUNICIPAL TRES CARNEIROS" />
+        </div>
+        <div class="form-group">
+          <label>Bairro</label>
+          <input type="text" id="fieldBairro" class="form-input" placeholder="Ex: COHAB" />
+        </div>
+        <div class="form-group">
+          <label>Observação</label>
+          <textarea id="fieldObs" class="form-input form-textarea" placeholder="Informe qualquer observação relevante sobre a escola…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Prioridade</label>
+          <select id="fieldPrioridade" class="form-input">
+            <option value="baixa">Baixa</option>
+            <option value="media">Média</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="btnSalvar">Salvar</button>
+          <button class="btn btn-secondary" id="btnCancelar" style="display:none">Cancelar</button>
+        </div>
+        <p class="form-status" id="formStatus"></p>
+      </div>
+
+      <div class="crud-list-card">
+        <h3 class="form-title">Anotações Salvas</h3>
+        <div class="loading-inline" id="crudLoading">Carregando…</div>
+        <div id="crudList" class="crud-list"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>EducaRecife · Dados: INEP / Censo Escolar 2025 · Escolas Públicas do Recife-PE</p>
+  <p>Universidade Católica de Pernambuco — Sistemas para Internet — Banco de Dados</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/tabela.js"></script>
+<script src="js/noticias.js"></script>
+<script src="js/crud.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
